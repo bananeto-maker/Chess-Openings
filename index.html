@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Eröffnungstrainer</title>
-<meta name="description" content="Schach-Eröffnungen lernen: Theorie durchgehen und Varianten trainieren.">
+<meta name="description" content="Schach lernen: Eröffnungen, Rätsel, Taktik und Endspiele trainieren.">
 <meta name="theme-color" content="#2f6b4f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -20,12 +20,15 @@
   <div class="topbar-inner">
     <div class="brand">
       <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 84H72C72 64 66 50 64 40C62 28 54 20 42 18L40 12L34 20C28 24 22 34 20 44C19 50 24 54 28 52L36 46C40 46 44 44 46 40C46 50 38 58 34 66C32 72 30 78 30 84Z"/></svg>
-      <span class="brand-name">Eröffnungstrainer</span><span class="ver">v<span class="app-version">1.2</span></span>
+      <span class="brand-name">Eröffnungstrainer</span><span class="ver">v<span class="app-version">1.3.1</span></span>
     </div>
     <nav class="tabs" role="tablist" aria-label="Bereiche">
       <button class="tab" role="tab" id="tab-heute" data-view="heute" aria-selected="true">Heute</button>
       <button class="tab" role="tab" id="tab-theorie" data-view="theorie" aria-selected="false">Theorie</button>
       <button class="tab" role="tab" id="tab-training" data-view="training" aria-selected="false">Training</button>
+      <button class="tab" role="tab" id="tab-raetsel" data-view="raetsel" aria-selected="false">Rätsel</button>
+      <button class="tab" role="tab" id="tab-taktik" data-view="taktik" aria-selected="false">Taktik</button>
+      <button class="tab" role="tab" id="tab-endspiele" data-view="endspiele" aria-selected="false">Endspiele</button>
       <button class="tab" role="tab" id="tab-eigene" data-view="eigene" aria-selected="false">Eigene</button>
       <button class="tab" role="tab" id="tab-statistik" data-view="statistik" aria-selected="false">Statistik</button>
     </nav>
@@ -56,8 +59,9 @@
       <p class="help" id="today-plan"></p>
       <p class="help" id="today-note"></p>
     </div>
+    <div class="block" id="today-plus"></div>
     <div class="block">
-      <h2 class="label">Oder gezielt üben</h2>
+      <h2 class="label">Oder gezielt Eröffnungen üben</h2>
       <div class="row">
         <button type="button" class="btn" id="today-free">Freies Training</button>
         <button type="button" class="btn" id="today-traps">Fallen üben</button>
@@ -199,16 +203,135 @@
     </div>
   </section>
 
+  <!-- RÄTSEL -->
+  <section class="view" id="view-raetsel" hidden>
+    <div class="list-head">
+      <h1>Rätsel</h1>
+      <p class="lead">Löse Stellungen, die zu deiner Stärke passen. Löst du ein Rätsel ohne Fehler, steigt deine Wertung, und die nächsten Rätsel werden schwerer. Falsch gelöste Rätsel kommen nach 1, 3 und 7 Tagen wieder.</p>
+    </div>
+    <div class="totals" id="px-r-totals"></div>
+    <div class="today-cta">
+      <button type="button" class="btn primary big" id="px-r-start">Rätsel lösen</button>
+      <p class="help" id="px-r-note"></p>
+    </div>
+    <div class="block">
+      <h2 class="label">Außerdem</h2>
+      <div class="row"><button type="button" class="btn" id="px-r-review">Fehler wiederholen</button><button type="button" class="btn" id="px-r-daily">Tagesrätsel</button><button type="button" class="btn" id="px-r-import">Rätsel importieren</button></div>
+      <p class="help" id="px-r-review-note"></p>
+    </div>
+  </section>
+
+  <!-- TAKTIK -->
+  <section class="view" id="view-taktik" hidden>
+    <div class="list-head">
+      <h1>Taktik</h1>
+      <p class="lead">Lerne die wichtigsten taktischen Motive. Lies zuerst die kurze Erklärung mit Beispiel und übe dann gezielt. Fehler kommen nach 1, 3 und 7 Tagen zur Wiederholung.</p>
+    </div>
+    <div id="px-t-list" class="px-grid"></div>
+    <div class="row"><button type="button" class="btn" id="px-t-import">Taktik-Übungen importieren</button></div>
+  </section>
+  <section class="view" id="view-taktik-motiv" hidden>
+    <button type="button" class="back" id="px-tm-back">← Alle Motive</button>
+    <div class="study">
+      <div class="board-col">
+        <div class="board-host" id="px-tm-board"></div>
+        <div class="controls">
+          <button type="button" class="ctl" id="px-tm-first" aria-label="Zum Anfang">⏮</button>
+          <button type="button" class="ctl" id="px-tm-prev" aria-label="Zug zurück">◀</button>
+          <button type="button" class="ctl primary" id="px-tm-next" aria-label="Nächster Zug">▶</button>
+        </div>
+      </div>
+      <div class="panel-col">
+        <div class="op-head"><span class="mode-badge">Taktik-Motiv</span><h1 id="px-tm-name"></h1><p class="idea" id="px-tm-explain"></p></div>
+        <div class="block note" id="px-tm-note" aria-live="polite"></div>
+        <div class="row"><button type="button" class="btn primary big" id="px-tm-go">Jetzt üben</button></div>
+        <p class="help" id="px-tm-stat"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENDSPIELE -->
+  <section class="view" id="view-endspiele" hidden>
+    <div class="list-head">
+      <h1>Endspiele</h1>
+      <p class="lead">Lerne die wichtigsten Endspiele. Bei „gegen die App spielen“ verteidigt (oder greift) die App mit einer eingebauten Endspiel-Datenbank fehlerfrei. Lehrstellungen gehst du Zug für Zug durch.</p>
+    </div>
+    <div id="px-e-list" class="op-list"></div>
+    <div class="row"><button type="button" class="btn" id="px-e-import">Endspiele importieren</button></div>
+  </section>
+
+  <!-- ÜBUNG (Rätsel, Taktik, Tagesrätsel, Wiederholung) -->
+  <section class="view" id="view-uebung" hidden>
+    <button type="button" class="back" id="px-u-back">← Zurück</button>
+    <div class="study">
+      <div class="board-col">
+        <div class="board-host" id="px-u-board"></div>
+        <div class="controls">
+          <button type="button" class="btn" id="px-u-hint">Tipp zeigen</button>
+          <button type="button" class="btn" id="px-u-solve">Lösung zeigen</button>
+          <button type="button" class="ctl" id="px-u-flip" aria-label="Brett drehen" title="Brett drehen">⇅</button>
+        </div>
+      </div>
+      <div class="panel-col">
+        <div class="op-head">
+          <div class="op-meta"><span class="mode-badge" id="px-u-mode"></span><span class="side-badge" id="px-u-side"></span><span class="eco">Deine Wertung: <strong id="px-u-rating"></strong></span></div>
+          <h1 id="px-u-title"></h1>
+          <p class="variant-line" id="px-u-sub"></p>
+        </div>
+        <div class="block feedback" id="px-u-feedback" aria-live="polite"></div>
+        <div class="block px-promo" id="px-u-promo" hidden></div>
+        <div class="block result" id="px-u-result" hidden></div>
+        <div class="block">
+          <h2 class="label">Gespielte Züge</h2>
+          <ol class="movelist" id="px-u-moves"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENDSPIEL -->
+  <section class="view" id="view-endspiel" hidden>
+    <button type="button" class="back" id="px-e-back">← Alle Endspiele</button>
+    <div class="study">
+      <div class="board-col">
+        <div class="board-host" id="px-e-board"></div>
+        <div class="controls">
+          <button type="button" class="btn" id="px-e-undo">Zug zurück</button>
+          <button type="button" class="btn" id="px-e-hint">Tipp</button>
+          <button type="button" class="btn" id="px-e-restart">Neu starten</button>
+          <button type="button" class="btn" id="px-e-random">Zufallsstellung</button>
+          <button type="button" class="ctl" id="px-e-flip" aria-label="Brett drehen" title="Brett drehen">⇅</button>
+        </div>
+      </div>
+      <div class="panel-col">
+        <div class="op-head">
+          <div class="op-meta" id="px-e-badges"></div>
+          <h1 id="px-e-name"></h1>
+          <p class="idea" id="px-e-intro"></p>
+        </div>
+        <label class="px-check" id="px-e-evalrow"><input type="checkbox" id="px-e-eval"> Bewertung der Datenbank anzeigen</label>
+        <p class="help" id="px-e-status" aria-live="polite"></p>
+        <div class="block feedback" id="px-e-feedback" aria-live="polite"></div>
+        <div class="block px-promo" id="px-e-promo" hidden></div>
+        <div class="block result" id="px-e-result" hidden></div>
+        <div class="block">
+          <h2 class="label">Gespielte Züge</h2>
+          <ol class="movelist" id="px-e-moves"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- EIGENE: Liste -->
   <section class="view" id="view-eigene-list" hidden>
     <div class="list-head">
       <h1>Eigene Eröffnungen</h1>
       <p class="lead">Trage Eröffnungen ein, die du selbst spielen willst. Sie erscheinen in Theorie und Training und werden genauso wiederholt wie die eingebauten.</p>
     </div>
-    <div class="row"><button type="button" class="btn primary" id="cu-new">Neue Eröffnung eintragen</button><button type="button" class="btn" id="cu-import">Eröffnungen importieren</button></div>
+    <div class="row"><button type="button" class="btn primary" id="cu-new">Neue Eröffnung eintragen</button><button type="button" class="btn" id="cu-import">Importieren (Eröffnungen, Rätsel, Taktik, Endspiele)</button></div>
     <div class="imp-panel" id="imp-panel" hidden>
-      <h2 class="label">Eröffnungen importieren</h2>
-      <p class="help">Wähle eine Importdatei (.json), zum Beispiel eine, die Claude für dich erstellt hat, oder füge ihren Text unten ein. Alle Züge werden vor dem Import geprüft.</p>
+      <h2 class="label">Importieren</h2>
+      <p class="help">Wähle eine Importdatei (.json), zum Beispiel eine, die Claude für dich erstellt hat, oder füge ihren Text unten ein. Die App erkennt selbst, ob die Datei Eröffnungen oder Übungen (Rätsel, Taktik, Endspiele) enthält. Alle Züge werden vor dem Import geprüft.</p>
       <div class="row"><label class="btn" for="imp-file">Datei wählen …</label><input type="file" id="imp-file" accept="application/json,.json" hidden></div>
       <label class="field"><span>Oder Text einfügen</span><textarea id="imp-text" rows="5" placeholder='{"openings": [ { "name": "Italienische Partie", "side": "w", "lines": [ … ] } ]}'></textarea></label>
       <p class="field-err" id="imp-text-err" aria-live="polite"></p>
@@ -218,6 +341,7 @@
     </div>
     <p class="help" id="cu-msg" aria-live="polite"></p>
     <div id="cu-list"></div>
+    <div class="block" id="cu-packs"></div>
   </section>
 
   <!-- EIGENE: Editor -->
@@ -273,9 +397,10 @@
     </div>
     <div class="totals" id="st-totals"></div>
     <div id="st-list" class="st-list"></div>
+    <div id="st-plus" class="st-list"></div>
     <div class="data-tools">
       <h2 class="label">Lernstand sichern</h2>
-      <p class="help">Dein Lernstand und deine eigenen Eröffnungen liegen nur in diesem Browser. Sichere sie als Datei, bevor du Browserdaten löschst oder das Gerät wechselst. Auch ein Lernstand aus Version 1.0 lässt sich importieren.</p>
+      <p class="help">Dein Lernstand (auch Rätsel-Wertung, Taktik und Endspiele), deine eigenen Eröffnungen und importierten Übungen liegen nur in diesem Browser. Sichere sie als Datei, bevor du Browserdaten löschst oder das Gerät wechselst. Auch ein Lernstand aus Version 1.0 lässt sich importieren.</p>
       <div class="row">
         <button type="button" class="btn" id="st-export">Lernstand exportieren</button>
         <label class="btn" for="st-import-file">Lernstand importieren</label>
@@ -289,12 +414,14 @@
       </div>
       <p class="help" id="st-msg" aria-live="polite"></p>
       <textarea id="st-export-text" class="export-text" readonly hidden aria-label="Exportierte Daten"></textarea>
-      <p class="help">Eröffnungstrainer Version <span class="app-version">1.2</span></p>
+      <p class="help">Eröffnungstrainer Version <span class="app-version">1.3.1</span></p>
     </div>
   </section>
 </main>
 <!--APP-BODY-END-->
 <script src="chess-core.js"></script>
+<script src="endgame-tb.js"></script>
+<script src="uebungen.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 {
   "name": "Eröffnungstrainer",
   "short_name": "Eröffnungen",
-  "description": "Schach-Eröffnungen lernen: Theorie durchgehen und Varianten trainieren.",
+  "description": "Schach lernen: Eröffnungen, Rätsel, Taktik und Endspiele trainieren.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

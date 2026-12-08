@@ -1,0 +1,1548 @@
+{
+ "format": "eroeffnungstrainer-uebungen",
+ "version": 1,
+ "name": "Eingebaute Übungen",
+ "generated": "2026-11-15",
+ "motifs": [
+  {
+   "id": "gabel",
+   "name": "Gabel",
+   "explain": "Eine Figur greift mit einem Zug zwei gegnerische Figuren gleichzeitig an. Der Gegner kann nur eine retten. Am gefährlichsten ist der Springer, weil er über andere Figuren springt und seine Angriffe schwer zu sehen sind. Besonders stark: Die Gabel gibt gleichzeitig Schach.",
+   "example": {
+    "fen": "r3k3/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1",
+    "moves": [
+     "Nc7+",
+     "Kd7",
+     "Nxa8"
+    ],
+    "explain": "Der Springer gibt auf c7 Schach und greift zugleich den Turm a8 an. Der König muss ziehen, dann fällt der Turm."
+   }
+  },
+  {
+   "id": "fesselung",
+   "name": "Fesselung",
+   "explain": "Eine Figur steht vor einer wertvolleren Figur und kann nicht wegziehen, ohne diese zu verlieren. Steht dahinter der König, darf die gefesselte Figur gar nicht ziehen. Eine gefesselte Figur ist auch kein echter Verteidiger mehr. Greife sie ein zweites Mal an!",
+   "example": {
+    "fen": "r3k2r/pp2pppp/2n5/8/3P4/8/PPP2PPP/5BK1 w - - 0 1",
+    "moves": [
+     "Bb5"
+    ],
+    "explain": "Der Läufer b5 fesselt den Springer c6 an den König e8: Der Springer darf jetzt nicht mehr ziehen."
+   }
+  },
+  {
+   "id": "spiess",
+   "name": "Spieß",
+   "explain": "Wie eine umgekehrte Fesselung: Du greifst eine wertvolle Figur an (oft den König mit Schach). Sie muss ausweichen, und die Figur dahinter wird geschlagen. Spieße gehen nur mit Figuren, die weit ziehen: Läufer, Turm und Dame.",
+   "example": {
+    "fen": "8/p4p2/8/1r2k3/8/P4P2/6K1/7R w - - 0 1",
+    "moves": [
+     "Rh5+",
+     "Kd4",
+     "Rxb5"
+    ],
+    "explain": "Turm h5 gibt Schach auf der 5. Reihe. Der König muss die Reihe verlassen, und der Turm b5 dahinter fällt."
+   }
+  },
+  {
+   "id": "abzug",
+   "name": "Abzug",
+   "explain": "Eine Figur zieht weg und gibt dadurch den Weg für eine andere Figur frei, die nun angreift. Die ziehende Figur kann dabei selbst etwas angreifen: So entstehen zwei Drohungen auf einmal. Gibt die freigegebene Figur Schach, heißt das Abzugsschach.",
+   "example": {
+    "fen": "4k3/pp3ppp/q7/8/4N3/8/5PPP/4R1K1 w - - 0 1",
+    "moves": [
+     "Nc5+",
+     "Kf8",
+     "Nxa6"
+    ],
+    "explain": "Der Springer zieht von der e-Linie weg: Der Turm e1 gibt Schach. Gleichzeitig greift der Springer auf c5 die Dame an."
+   }
+  },
+  {
+   "id": "doppelangriff",
+   "name": "Doppelangriff",
+   "explain": "Wie die Gabel, aber mit Dame, Turm oder Läufer: Eine Figur bedroht zwei Ziele gleichzeitig. Oft ist eines davon der König (Schach) oder eine Mattdrohung, das andere eine ungedeckte Figur.",
+   "example": {
+    "fen": "r5k1/p5pp/1p6/8/8/8/PP3PPP/3Q2K1 w - - 0 1",
+    "moves": [
+     "Qd5+",
+     "Kh8",
+     "Qxa8+"
+    ],
+    "explain": "Die Dame gibt auf d5 Schach und greift zugleich den ungedeckten Turm a8 an."
+   }
+  },
+  {
+   "id": "grundreihe",
+   "name": "Grundreihenmatt",
+   "explain": "Der König steht hinter seinen eigenen Bauern auf der Grundreihe und kann nicht nach vorne fliehen. Ein Turm oder die Dame auf der Grundreihe setzt dann matt. Tipp für die eigene Partie: Gib deinem König rechtzeitig ein „Luftloch“ (z. B. h3).",
+   "example": {
+    "fen": "6k1/5ppp/p7/1p6/8/8/PP3PPP/4R1K1 w - - 0 1",
+    "moves": [
+     "Re8#"
+    ],
+    "explain": "Der König kann nicht nach f7, g7 oder h7, weil dort seine eigenen Bauern stehen. Re8 ist matt."
+   }
+  },
+  {
+   "id": "erstickt",
+   "name": "Erstickungsmatt",
+   "explain": "Der König ist von seinen eigenen Figuren so eingemauert, dass ein einziger Springer ihn matt setzt. Typisch: König auf h8, Turm auf g8, Bauern auf g7 und h7, Springer kommt nach f7.",
+   "example": {
+    "fen": "6rk/pp4pp/8/4N3/8/8/5PPP/6K1 w - - 0 1",
+    "moves": [
+     "Nf7#"
+    ],
+    "explain": "Der König hat kein einziges freies Feld, und den Springer kann niemand schlagen: matt."
+   }
+  },
+  {
+   "id": "ungedeckt",
+   "name": "Ungedeckte Figur",
+   "explain": "Die einfachste Taktik: Eine gegnerische Figur ist von keiner anderen Figur gedeckt. Schau vor jedem Zug: Welche Figur hängt? Achtung: Manche Figuren sehen gedeckt aus, aber der Verteidiger ist gefesselt oder steht falsch.",
+   "example": {
+    "fen": "5rk1/pp3ppp/8/8/1b6/8/PP1Q1PPP/6K1 w - - 0 1",
+    "moves": [
+     "Qxb4"
+    ],
+    "explain": "Der Läufer b4 greift zwar die Dame an, ist aber selbst ungedeckt. Die Dame schlägt ihn einfach."
+   }
+  }
+ ],
+ "puzzles": [
+  {
+   "id": "r-001",
+   "rating": 600,
+   "motif": "matt",
+   "title": "Narrenmatt",
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq g3 0 2",
+   "moves": [
+    "Qh4#"
+   ],
+   "hint": "Du spielst Schwarz. Der weiße König hat keine Deckung auf e1–h4.",
+   "explain": "Nach f3 und g4 ist die Diagonale e1–h4 offen. …Dh4 ist matt – das schnellste Matt im Schach."
+  },
+  {
+   "id": "r-002",
+   "rating": 600,
+   "motif": "matt",
+   "title": "Schäfermatt",
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+   "moves": [
+    "Qxf7#"
+   ],
+   "hint": "Der Bauer f7 ist nur vom König gedeckt.",
+   "explain": "Dame und Läufer greifen f7 gemeinsam an. Dxf7 ist matt, weil der Läufer c4 die Dame deckt."
+  },
+  {
+   "id": "r-003",
+   "rating": 600,
+   "motif": "matt",
+   "title": "Treppenmatt",
+   "fen": "7k/R7/8/3p4/4p3/8/2K5/1R6 w - - 0 1",
+   "moves": [
+    "Rb8#"
+   ],
+   "hint": "Ein Turm sperrt die 7. Reihe, der andere …",
+   "explain": "Der Turm a7 sperrt die 7. Reihe, Tb8 gibt Matt auf der 8. Reihe."
+  },
+  {
+   "id": "r-004",
+   "rating": 650,
+   "motif": "matt",
+   "title": "Damenkuss",
+   "fen": "5rk1/pp3p1p/5P1Q/8/8/8/P4PPP/6K1 w - - 0 1",
+   "moves": [
+    "Qg7#"
+   ],
+   "hint": "Der Bauer f6 hilft der Dame.",
+   "explain": "Dg7 ist matt: Die Dame wird vom Bauern f6 gedeckt, der König kann sie nicht schlagen."
+  },
+  {
+   "id": "r-005",
+   "rating": 700,
+   "motif": "matt",
+   "title": "Damiano-Matt",
+   "fen": "5rk1/ppp2p2/6P1/7Q/8/8/5PPP/6K1 w - - 0 1",
+   "moves": [
+    "Qh7#"
+   ],
+   "hint": "Der Bauer g6 deckt h7.",
+   "explain": "Dh7 ist matt, gedeckt vom Bauern g6."
+  },
+  {
+   "id": "r-006",
+   "rating": 750,
+   "motif": "matt",
+   "title": "Dame und Springer",
+   "fen": "1r1q1rk1/pp3p1p/8/4QN2/8/8/PP3PPP/3R2K1 w - - 0 1",
+   "moves": [
+    "Qg7#"
+   ],
+   "hint": "Der Springer f5 deckt g7.",
+   "explain": "Dg7 ist matt: Der Springer f5 deckt die Dame."
+  },
+  {
+   "id": "r-007",
+   "rating": 800,
+   "motif": "matt",
+   "title": "Arabisches Matt",
+   "fen": "2r4k/1p1R4/p4N2/4p3/8/2P5/PP6/1K6 w - - 0 1",
+   "moves": [
+    "Rh7#"
+   ],
+   "hint": "Turm und Springer arbeiten zusammen.",
+   "explain": "Th7 ist matt: Der Springer f6 deckt den Turm und das Feld g8."
+  },
+  {
+   "id": "r-008",
+   "rating": 800,
+   "motif": "matt",
+   "title": "Greco-Matt",
+   "fen": "5r1k/ppp3p1/8/4p3/2B5/8/PP3PPP/3Q2K1 w - - 0 1",
+   "moves": [
+    "Qh5#"
+   ],
+   "hint": "Der Läufer c4 bewacht g8.",
+   "explain": "Dh5 ist matt: g8 ist vom Läufer c4 bewacht, g7 versperrt der eigene Bauer."
+  },
+  {
+   "id": "r-009",
+   "rating": 800,
+   "motif": "matt",
+   "title": "Schulterblattmatt",
+   "fen": "1n1rkr2/ppp3pp/8/8/8/1Q6/PP3PPP/3R2K1 w - - 0 1",
+   "moves": [
+    "Qe6#"
+   ],
+   "hint": "Die eigenen Türme stehen dem König im Weg.",
+   "explain": "De6 ist matt: d8 und f8 sind von den eigenen Türmen besetzt, d7, e7 und f7 deckt die Dame."
+  },
+  {
+   "id": "r-010",
+   "rating": 800,
+   "motif": "matt",
+   "title": "Morphy-Matt",
+   "fen": "2r4k/pp5p/5n2/8/3B4/8/PPP5/2K3R1 w - - 0 1",
+   "moves": [
+    "Bxf6#"
+   ],
+   "hint": "Der Turm g1 bewacht die g-Linie.",
+   "explain": "Lxf6 ist matt: Der Läufer gibt Schach auf der langen Diagonale, der Turm deckt g8."
+  },
+  {
+   "id": "r-011",
+   "rating": 650,
+   "motif": "matt",
+   "title": "Turm und König",
+   "fen": "7k/8/6K1/8/8/8/8/R7 w - - 0 1",
+   "moves": [
+    "Ra8#"
+   ],
+   "hint": "Der eigene König nimmt dem schwarzen König die Felder weg.",
+   "explain": "Ta8 ist matt: Der weiße König deckt g7 und h7, der Turm die 8. Reihe."
+  },
+  {
+   "id": "r-012",
+   "rating": 900,
+   "motif": "matt",
+   "title": "Anastasia-Matt",
+   "fen": "3q1r2/pp2Nppk/8/8/8/4R3/PP3PP1/3Q2K1 w - - 0 1",
+   "moves": [
+    "Rh3#"
+   ],
+   "hint": "Der Springer e7 bewacht g6 und g8.",
+   "explain": "Th3 ist matt: Der Springer nimmt dem König g8 und g6, der Turm die h-Linie."
+  },
+  {
+   "id": "r-013",
+   "rating": 800,
+   "motif": "matt",
+   "title": "Erstickt nach der Eröffnung",
+   "fen": "r1bqkb1r/pp1npppp/2p2n2/8/3PN3/8/PPP1QPPP/R1B1KBNR w KQkq - 3 6",
+   "moves": [
+    "Nd6#"
+   ],
+   "hint": "Der schwarze König ist von eigenen Figuren umstellt.",
+   "explain": "Sd6 ist matt: Der Bauer e7 ist an die weiße Dame gefesselt und darf nicht schlagen, und alle Felder um den König sind besetzt."
+  },
+  {
+   "id": "r-014",
+   "rating": 1000,
+   "motif": "matt",
+   "title": "Kieninger-Falle",
+   "fen": "r1b1k2r/ppppqppp/2n5/4n3/1PP2B2/5N2/1P1NPPPP/R2QKB1R b KQkq - 0 8",
+   "moves": [
+    "Nd3#"
+   ],
+   "hint": "Du spielst Schwarz. Der weiße König hat kaum Felder.",
+   "explain": "…Sd3 ist matt: Der Bauer e2 ist an den König gefesselt (Dame e7), und der König kann nicht weg."
+  },
+  {
+   "id": "r-015",
+   "rating": 900,
+   "motif": "matt",
+   "title": "Matt mit zwei Türmen",
+   "fen": "6k1/1R5p/p7/8/8/8/5PPP/2R3K1 w - - 0 1",
+   "moves": [
+    "Rc8#"
+   ],
+   "hint": "Ein Turm sperrt schon die 7. Reihe.",
+   "explain": "Tc8 ist matt: Der Turm b7 deckt f7 und g7, h7 versperrt der eigene Bauer."
+  },
+  {
+   "id": "r-016",
+   "rating": 700,
+   "motif": "grundreihe",
+   "title": "Ungeschützte Grundreihe",
+   "fen": "4r1k1/5ppp/p7/8/3q3Q/8/R4PPP/6K1 b - - 0 1",
+   "moves": [
+    "Re1#"
+   ],
+   "hint": "Du spielst Schwarz. Wer deckt die weiße Grundreihe?",
+   "explain": "…Te1 ist matt: Kein weißer Stein kann den Turm schlagen oder sich dazwischenstellen."
+  },
+  {
+   "id": "r-020",
+   "rating": 1000,
+   "motif": "matt",
+   "title": "Légal-Matt",
+   "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
+   "moves": [
+    "Bxf7+",
+    "Ke7",
+    "Nd5#"
+   ],
+   "hint": "Schwarz hat die Dame genommen. Jetzt kommt die Strafe.",
+   "explain": "Lxf7+ Ke7, Sd5 matt: Drei Leichtfiguren setzen den König matt, die Dame fehlt Weiß nicht."
+  },
+  {
+   "id": "r-021",
+   "rating": 1100,
+   "motif": "matt",
+   "title": "Anastasia mit Damenopfer",
+   "fen": "3q1r1k/pp2N1pp/8/7Q/8/5R2/PP3PP1/6K1 w - - 0 1",
+   "moves": [
+    "Qxh7+",
+    "Kxh7",
+    "Rh3#"
+   ],
+   "hint": "Öffne die h-Linie für den Turm.",
+   "explain": "Dxh7+! Kxh7, Th3 matt: Der Springer e7 nimmt dem König g6 und g8."
+  },
+  {
+   "id": "r-022",
+   "rating": 1300,
+   "motif": "matt",
+   "title": "Opernmatt",
+   "fen": "4kb1r/p2n1ppp/2p1q3/6B1/8/1Q6/PPP2PPP/2KR4 w - - 0 1",
+   "moves": [
+    "Qb8+",
+    "Nxb8",
+    "Rd8#"
+   ],
+   "hint": "Wie Morphy in der Oper: Opfere die Dame.",
+   "explain": "Db8+! Sxb8, Td8 matt: Der Läufer g5 deckt den Turm, der König ist eingemauert."
+  },
+  {
+   "id": "r-023",
+   "rating": 1400,
+   "motif": "matt",
+   "title": "Boden-Matt",
+   "fen": "2kr3r/pp1n1ppp/2n5/8/5B2/3B1Q2/PPP2PPP/6K1 w - - 0 1",
+   "moves": [
+    "Qxc6+",
+    "bxc6",
+    "Ba6#"
+   ],
+   "hint": "Zwei Läufer kreuzen ihre Diagonalen vor dem König.",
+   "explain": "Dxc6+! bxc6, La6 matt: Die beiden Läufer decken b7, b8 und c7."
+  },
+  {
+   "id": "r-024",
+   "rating": 1300,
+   "motif": "matt",
+   "title": "Philidor umgekehrt",
+   "fen": "r5k1/p4ppp/8/2q5/Q7/7n/PP4PP/4R2K b - - 0 1",
+   "moves": [
+    "Qg1+",
+    "Rxg1",
+    "Nf2#"
+   ],
+   "hint": "Du spielst Schwarz. Opfere die Dame dort, wo der König nicht schlagen darf.",
+   "explain": "…Dg1+! Txg1, …Sf2 ist Erstickungsmatt."
+  },
+  {
+   "id": "r-025",
+   "rating": 1200,
+   "motif": "ablenkung",
+   "title": "Damenopfer auf e8",
+   "fen": "3r2k1/pp3ppp/1q6/8/8/8/PP2QPPP/4R1K1 w - - 0 1",
+   "moves": [
+    "Qe8+",
+    "Rxe8",
+    "Rxe8#"
+   ],
+   "hint": "Der Turm d8 ist der einzige Verteidiger der Grundreihe. Lock ihn weg!",
+   "explain": "De8+! Txe8, Txe8 matt: Der Turm d8 musste die Dame schlagen und ist danach nicht mehr da, wo er gebraucht wird."
+  },
+  {
+   "id": "r-026",
+   "rating": 1500,
+   "motif": "matt",
+   "title": "Philidors Vermächtnis (Schwarz)",
+   "fen": "6k1/pp3ppp/8/2q5/Q5n1/8/PP4PP/5R1K b - - 0 1",
+   "moves": [
+    "Nf2+",
+    "Kg1",
+    "Nh3+",
+    "Kh1",
+    "Qg1+",
+    "Rxg1",
+    "Nf2#"
+   ],
+   "hint": "Du spielst Schwarz. Springer und Dame jagen den König in die Ecke.",
+   "explain": "…Sf2+ Kg1, …Sh3+ (Doppelschach) Kh1, …Dg1+ Txg1, …Sf2 matt."
+  },
+  {
+   "id": "r-027",
+   "rating": 1100,
+   "motif": "matt",
+   "title": "Lolli-Matt",
+   "fen": "5rk1/pp3p1p/5Pp1/8/8/8/PP1Q1PPP/6K1 w - - 0 1",
+   "moves": [
+    "Qh6",
+    "Kh8",
+    "Qg7#"
+   ],
+   "hint": "Der Bauer f6 ist ein starker Helfer. Wohin muss die Dame?",
+   "explain": "Dh6 droht Dg7 matt. Schwarz kann das nicht verhindern."
+  },
+  {
+   "id": "r-031",
+   "rating": 1200,
+   "motif": "ablenkung",
+   "title": "Vertreibe den Verteidiger",
+   "fen": "3q1rk1/pppp1ppp/4pn2/8/4P3/3Q4/PPB2PPP/5RK1 w - - 0 1",
+   "moves": [
+    "e5"
+   ],
+   "hint": "Der Springer f6 deckt h7. Was passiert, wenn er weg muss?",
+   "explain": "e5 greift den Springer an und öffnet die Diagonale für Dame und Läufer. Zieht der Springer, folgt Dxh7 matt, sonst schlägt e5 den Springer."
+  },
+  {
+   "id": "r-032",
+   "rating": 1100,
+   "motif": "ablenkung",
+   "title": "Lenk den Turm ab",
+   "fen": "4r3/pp2Pp1k/6p1/2B4p/8/8/5PPP/3R2K1 w - - 0 1",
+   "moves": [
+    "Rd8"
+   ],
+   "hint": "Der Turm e8 hält den Bauern auf. Störe ihn!",
+   "explain": "Td8 greift den Turm e8 an. Schlägt er auf d8, wird der Bauer mit exd8 zur Dame; schlägt er den Bauern e7, nimmt der Läufer zurück."
+  },
+  {
+   "id": "r-033",
+   "rating": 1400,
+   "motif": "ablenkung",
+   "title": "Opfer für die Gabel",
+   "fen": "rnbq2k1/ppp2pp1/8/4N3/8/7R/PP3P1P/6K1 w - - 0 1",
+   "moves": [
+    "Rh8+",
+    "Kxh8",
+    "Nxf7+",
+    "Kg8",
+    "Nxd8"
+   ],
+   "hint": "Locke den König auf ein Gabelfeld.",
+   "explain": "Th8+! Kxh8, Sxf7+ ist eine Gabel gegen König und Dame. Weiß gewinnt die Dame für den Turm."
+  },
+  {
+   "id": "r-034",
+   "rating": 900,
+   "motif": "ablenkung",
+   "title": "Weg frei für den Bauern",
+   "fen": "3r2k1/p4ppp/8/8/8/8/P1p2PPP/2R3K1 b - - 0 1",
+   "moves": [
+    "Rd1+",
+    "Rxd1",
+    "cxd1=Q+"
+   ],
+   "hint": "Du spielst Schwarz. Der Turm c1 blockiert deinen Bauern.",
+   "explain": "…Td1+! Txd1 cxd1=D+: Der weiße Turm wurde weggelockt, und der Bauer wird zur Dame."
+  },
+  {
+   "id": "r-035",
+   "rating": 1300,
+   "motif": "abzug",
+   "title": "Windmühle",
+   "fen": "3r3k/pp2qpR1/8/8/8/7P/PB3PP1/6K1 w - - 0 1",
+   "moves": [
+    "Rxf7+",
+    "Kg8",
+    "Rxe7"
+   ],
+   "hint": "Der Turm kann mit Abzugsschach schlagen.",
+   "explain": "Txf7+ ist Abzugsschach (Läufer b2). Danach schlägt der Turm die Dame e7."
+  },
+  {
+   "id": "r-036",
+   "rating": 1300,
+   "motif": "ablenkung",
+   "title": "Elefantenfalle",
+   "fen": "r1bBkb1r/pppn1ppp/8/3n4/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 7",
+   "moves": [
+    "Bb4+",
+    "Qd2",
+    "Kxd8"
+   ],
+   "hint": "Du spielst Schwarz. Weiß hat deine Dame geschlagen. Gibt es eine Antwort?",
+   "explain": "Das ist die Elefantenfalle: …Lb4+! zwingt Dd2, dann holt Schwarz mit …Kxd8 (oder …Lxd2+) die Figur zurück. Schwarz hat am Ende eine Leichtfigur mehr, weil der Springer d5 für das „Opfer“ der Dame gesorgt hat.",
+   "alt": [
+    "Bxd2+"
+   ]
+  },
+  {
+   "id": "r-038",
+   "rating": 1600,
+   "motif": "fesselung",
+   "title": "Englund-Falle",
+   "fen": "rnb1kbnr/pppp1ppp/8/4P3/8/2B2N2/PqP1PPPP/RN1QKB1R b KQkq - 1 5",
+   "moves": [
+    "Bb4"
+   ],
+   "hint": "Du spielst Schwarz. Fessle den Läufer c3.",
+   "explain": "…Lb4! fesselt den Läufer c3. Weiß verliert Material, und nach Dd2 Lxc3 Dxc3 droht …Dc1 matt."
+  },
+  {
+   "id": "r-039",
+   "rating": 1400,
+   "motif": "gabel",
+   "title": "Tennison-Falle",
+   "fen": "rnbq1b1r/ppp1pkp1/5n1p/8/8/3B4/PPP2PPP/RNBQK2R w KQ - 0 7",
+   "moves": [
+    "Bg6+",
+    "Kxg6",
+    "Qxd8"
+   ],
+   "hint": "Die Dame d8 steht gegenüber der weißen Dame auf der d-Linie. Nur der König stört …",
+   "explain": "Lg6+! Kxg6, Dxd8: Der Läufer lenkt den König ab, und die d-Linie ist offen (Tennison-Falle)."
+  },
+  {
+   "id": "r-040",
+   "rating": 1800,
+   "motif": "umwandlung",
+   "title": "Unterverwandlung",
+   "fen": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/4p3/PP3PPP/RN1QKBNR b KQkq - 0 6",
+   "moves": [
+    "exf2+",
+    "Ke2",
+    "fxg1=N+"
+   ],
+   "hint": "Du spielst Schwarz. Der Bauer läuft durch – aber als was wird er umgewandelt?",
+   "explain": "…exf2+ Ke2, …fxg1=S+! Ein Springer mit Schach. Nach Txg1 folgt …Lg4+ und die weiße Dame fällt. (Lasker-Falle)"
+  },
+  {
+   "id": "r-041",
+   "rating": 900,
+   "motif": "gabel",
+   "title": "Läufergabel",
+   "fen": "4kbnr/ppp2ppp/8/8/r7/3B4/PP3PPP/6K1 w - - 0 1",
+   "moves": [
+    "Bb5+"
+   ],
+   "hint": "Ein Läuferschach mit zweitem Ziel.",
+   "explain": "Lb5+ gibt Schach und greift den Turm a4 an. Nach der Abwehr des Schachs fällt der Turm."
+  },
+  {
+   "id": "r-042",
+   "rating": 1000,
+   "motif": "spiess",
+   "title": "Läufer-Spieß",
+   "fen": "5r2/p5pp/3k4/4p3/8/8/P4PPP/2B3K1 w - - 0 1",
+   "moves": [
+    "Ba3+"
+   ],
+   "hint": "Ein Schach auf der Diagonale a3–f8.",
+   "explain": "La3+ gibt Schach. Der König muss die Diagonale verlassen, dann schlägt der Läufer den Turm f8."
+  },
+  {
+   "id": "r-043",
+   "rating": 900,
+   "motif": "spiess",
+   "title": "Turmspieß auf der b-Linie",
+   "fen": "1q6/p6p/6p1/1k6/8/6P1/5PKP/5R2 w - - 0 1",
+   "moves": [
+    "Rb1+"
+   ],
+   "hint": "König und Dame stehen auf derselben Linie.",
+   "explain": "Tb1+ ist ein Spieß: Der König muss die b-Linie verlassen, und die Dame b8 fällt."
+  },
+  {
+   "id": "r-044",
+   "rating": 900,
+   "motif": "fesselung",
+   "title": "Fesselung auf der e-Linie",
+   "fen": "r7/pp3kpp/8/8/8/8/PPP1Q1PP/4K3 b - - 0 1",
+   "moves": [
+    "Re8"
+   ],
+   "hint": "Du spielst Schwarz. Dame und König stehen auf der e-Linie.",
+   "explain": "…Te8 fesselt die Dame an den König. Schlägt sie den Turm, nimmt der König zurück: Schwarz gewinnt die Dame für den Turm."
+  },
+  {
+   "id": "r-045",
+   "rating": 800,
+   "motif": "doppelangriff",
+   "title": "Damenschach mit zweitem Ziel",
+   "fen": "rnbq2k1/pp3ppp/8/8/4P3/1P6/2P3PP/RN4K1 b - - 0 1",
+   "moves": [
+    "Qd4+"
+   ],
+   "hint": "Du spielst Schwarz. Schach und Angriff auf der langen Diagonale.",
+   "explain": "…Dd4+ gibt Schach und greift den Turm a1 an."
+  },
+  {
+   "id": "r-050",
+   "rating": 650,
+   "motif": "matt",
+   "title": "Dame und Läufer gegen h2",
+   "fen": "6k1/pp3ppp/3b4/8/7q/8/PP3PPP/1N1Q1RK1 b - - 0 1",
+   "moves": [
+    "Qxh2#"
+   ],
+   "hint": "Du spielst Schwarz. Der Läufer d6 zielt auf h2.",
+   "explain": "…Dxh2 ist matt: Der Läufer d6 deckt die Dame, und f1 ist vom eigenen Turm besetzt."
+  },
+  {
+   "id": "r-051",
+   "rating": 700,
+   "motif": "grundreihe",
+   "title": "Grundreihe von hinten",
+   "fen": "6k1/pB3p1p/1q4p1/8/7Q/8/P4PPP/6K1 b - - 0 1",
+   "moves": [
+    "Qb1#"
+   ],
+   "hint": "Du spielst Schwarz. Die weiße Grundreihe ist leer.",
+   "explain": "…Db1 ist matt: Kein weißer Stein kann sich auf c1, d1, e1 oder f1 stellen."
+  },
+  {
+   "id": "r-052",
+   "rating": 1000,
+   "motif": "grundreihe",
+   "title": "Damenopfer auf e1",
+   "fen": "4r1k1/pp3ppp/8/4q3/8/8/PP1Q1PPP/4R1K1 b - - 0 1",
+   "moves": [
+    "Qxe1+",
+    "Qxe1",
+    "Rxe1#"
+   ],
+   "hint": "Du spielst Schwarz. Dame und Turm stehen hintereinander auf der e-Linie.",
+   "explain": "…Dxe1+! Dxe1, …Txe1 matt: Die Batterie auf der e-Linie ist stärker."
+  },
+  {
+   "id": "r-054",
+   "rating": 1500,
+   "motif": "matt",
+   "title": "Owen-Falle",
+   "fen": "rn1qkb1r/p1ppp2p/1p3nP1/7Q/3P4/3B4/PPP2PbP/RNB1K1NR w KQkq - 1 7",
+   "moves": [
+    "gxh7+",
+    "Nxh5",
+    "Bg6#"
+   ],
+   "hint": "Der Springer greift deine Dame an – lass sie stehen!",
+   "explain": "gxh7+! Sxh5, Lg6 matt: Der Läufer setzt auf der offenen Diagonale matt."
+  },
+  {
+   "id": "r-070",
+   "rating": 800,
+   "motif": "matt",
+   "title": "Läuferpaar",
+   "fen": "r6k/ppp4p/3p4/8/2B5/1P6/P4PPP/2B3K1 w - - 0 1",
+   "moves": [
+    "Bb2#"
+   ],
+   "hint": "Zwei Läufer auf benachbarten Diagonalen.",
+   "explain": "Lb2 ist matt: Der Läufer c4 deckt g8, der Läufer b2 gibt Schach und deckt g7."
+  },
+  {
+   "id": "r-071",
+   "rating": 750,
+   "motif": "matt",
+   "title": "Turm und Läufer",
+   "fen": "6k1/pp3p1p/1q4pB/8/8/8/5PPP/4R1K1 w - - 0 1",
+   "moves": [
+    "Re8#"
+   ],
+   "hint": "Der Läufer h6 bewacht g7.",
+   "explain": "Te8 ist matt: Der Läufer h6 nimmt dem König das Feld g7."
+  },
+  {
+   "id": "r-072",
+   "rating": 900,
+   "motif": "gabel",
+   "title": "Familiengabel",
+   "fen": "2r1k3/pq3ppp/4p3/8/4N3/8/PP3PPP/6K1 w - - 0 1",
+   "moves": [
+    "Nd6+"
+   ],
+   "hint": "Ein Springerschach trifft gleich drei Figuren.",
+   "explain": "Sd6+ greift König, Dame b7 und Turm c8 gleichzeitig an. Nach dem Königszug fällt die Dame."
+  },
+  {
+   "id": "r-073",
+   "rating": 900,
+   "motif": "spiess",
+   "title": "Spieß auf der Diagonale",
+   "fen": "k7/1p5Q/p7/8/8/P2K4/bP6/8 b - - 0 1",
+   "moves": [
+    "Bb1+"
+   ],
+   "hint": "Du spielst Schwarz. König und Dame stehen auf einer Diagonale.",
+   "explain": "…Lb1+ ist ein Spieß: Der König muss die Diagonale verlassen, dann schlägt der Läufer die Dame h7."
+  },
+  {
+   "id": "r-074",
+   "rating": 1100,
+   "motif": "abzug",
+   "title": "Bauer mit Abzugsschach",
+   "fen": "6k1/ppr1q1pp/8/3P4/8/1B6/P4PPP/6K1 w - - 0 1",
+   "moves": [
+    "d6+"
+   ],
+   "hint": "Der Bauer d5 steht dem Läufer im Weg.",
+   "explain": "d6+ ist Abzugsschach durch den Läufer b3, und der Bauer greift gleichzeitig Dame e7 und Turm c7 an."
+  },
+  {
+   "id": "r-060",
+   "rating": 1000,
+   "motif": "gabel",
+   "title": "Mortimer-Falle",
+   "fen": "r1bqkb1r/pp1pnppp/2p2n2/4N3/B3P3/3P4/PPP2PPP/RNBQK2R b KQkq - 1 6",
+   "moves": [
+    "Qa5+"
+   ],
+   "hint": "Du spielst Schwarz. Ein Damenschach mit mehreren Zielen.",
+   "explain": "…Da5+ gibt Schach und greift den Springer e5 und den Läufer a4 an. Eine Figur fällt."
+  },
+  {
+   "id": "r-062",
+   "rating": 1300,
+   "motif": "ablenkung",
+   "title": "Magnus-Smith-Falle",
+   "fen": "r1bqkb1r/p3pp1p/2p2np1/4p3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9",
+   "moves": [
+    "Bxf7+",
+    "Kxf7",
+    "Qxd8"
+   ],
+   "hint": "Die d-Linie ist offen. Was steht der Dame d8 noch im Weg?",
+   "explain": "Lxf7+! Kxf7, Dxd8: Der König wird von der Deckung weggelockt, und die Dame fällt."
+  },
+  {
+   "id": "r-065",
+   "rating": 700,
+   "motif": "gabel",
+   "title": "Springergabel mit Schach",
+   "fen": "6k1/pp3ppp/8/8/3n4/8/PP3PPP/2R3K1 b - - 0 1",
+   "moves": [
+    "Ne2+"
+   ],
+   "hint": "Du spielst Schwarz. Wo gibt der Springer Schach und greift den Turm an?",
+   "explain": "…Se2+ gabelt König und Turm. Danach schlägt Schwarz den Turm c1."
+  },
+  {
+   "id": "r-066",
+   "rating": 750,
+   "motif": "gabel",
+   "title": "Bauerngabel",
+   "fen": "1n4k1/pp3ppp/8/3p4/8/2N1N3/PP3PPP/6K1 b - - 0 1",
+   "moves": [
+    "d4"
+   ],
+   "hint": "Du spielst Schwarz. Zwei weiße Springer stehen auf der 3. Reihe.",
+   "explain": "…d4 greift beide Springer gleichzeitig an. Einer geht verloren."
+  },
+  {
+   "id": "r-tbd-1",
+   "rating": 1050,
+   "motif": "matt",
+   "title": "Damenmatt in 2",
+   "fen": "8/8/8/3QK3/7k/8/8/8 w - - 0 1",
+   "moves": [
+    "Kf4",
+    "Kh3",
+    "Qh1#"
+   ],
+   "hint": "Nicht jedes Schach ist der beste Zug. Nimm dem König zuerst Felder weg.",
+   "explain": "Matt in 2 – berechnet mit der eingebauten Endspiel-Datenbank. Dame und König arbeiten zusammen: Der König nimmt Felder weg, die Dame gibt das Matt."
+  },
+  {
+   "id": "r-tbd-2",
+   "rating": 1050,
+   "motif": "matt",
+   "title": "Damenmatt in 2",
+   "fen": "8/8/8/5Q2/2K5/8/8/2k5 w - - 0 1",
+   "moves": [
+    "Kc3",
+    "Kd1",
+    "Qf1#"
+   ],
+   "hint": "Nicht jedes Schach ist der beste Zug. Nimm dem König zuerst Felder weg.",
+   "explain": "Matt in 2 – berechnet mit der eingebauten Endspiel-Datenbank. Dame und König arbeiten zusammen: Der König nimmt Felder weg, die Dame gibt das Matt."
+  },
+  {
+   "id": "r-tbds-1",
+   "rating": 1050,
+   "motif": "matt",
+   "title": "Damenmatt in 2",
+   "fen": "2K5/8/8/2k5/5q2/8/8/8 b - - 0 1",
+   "moves": [
+    "Kc6",
+    "Kd8",
+    "Qf8#"
+   ],
+   "hint": "Nicht jedes Schach ist der beste Zug. Nimm dem König zuerst Felder weg.",
+   "explain": "Matt in 2 – berechnet mit der eingebauten Endspiel-Datenbank. Dame und König arbeiten zusammen: Der König nimmt Felder weg, die Dame gibt das Matt."
+  },
+  {
+   "id": "r-tbt-1",
+   "rating": 1150,
+   "motif": "matt",
+   "title": "Turmmatt in 2",
+   "fen": "8/8/8/5K1k/5R2/8/8/8 w - - 0 1",
+   "moves": [
+    "Kf6",
+    "Kh6",
+    "Rh4#"
+   ],
+   "hint": "Nicht jedes Schach ist der beste Zug. Nimm dem König zuerst Felder weg.",
+   "explain": "Matt in 2 – berechnet mit der eingebauten Endspiel-Datenbank. Turm und König arbeiten zusammen: Der König nimmt Felder weg, die der Turm gibt das Matt."
+  },
+  {
+   "id": "r-tbt-2",
+   "rating": 1150,
+   "motif": "matt",
+   "title": "Turmmatt in 2",
+   "fen": "8/8/8/8/8/3RK3/7k/8 w - - 0 1",
+   "moves": [
+    "Kf2",
+    "Kh1",
+    "Rh3#"
+   ],
+   "hint": "Nicht jedes Schach ist der beste Zug. Nimm dem König zuerst Felder weg.",
+   "explain": "Matt in 2 – berechnet mit der eingebauten Endspiel-Datenbank. Turm und König arbeiten zusammen: Der König nimmt Felder weg, die der Turm gibt das Matt."
+  },
+  {
+   "id": "r-tbts-1",
+   "rating": 1150,
+   "motif": "matt",
+   "title": "Turmmatt in 2",
+   "fen": "8/7K/3rk3/8/8/8/8/8 b - - 0 1",
+   "moves": [
+    "Kf7",
+    "Kh8",
+    "Rh6#"
+   ],
+   "hint": "Nicht jedes Schach ist der beste Zug. Nimm dem König zuerst Felder weg.",
+   "explain": "Matt in 2 – berechnet mit der eingebauten Endspiel-Datenbank. Turm und König arbeiten zusammen: Der König nimmt Felder weg, die der Turm gibt das Matt."
+  },
+  {
+   "id": "r-tbt3-1",
+   "rating": 1350,
+   "motif": "matt",
+   "title": "Turmmatt in 3",
+   "fen": "8/3RK3/7k/8/8/8/8/8 w - - 0 1",
+   "moves": [
+    "Kf6",
+    "Kh5",
+    "Rd4",
+    "Kh6",
+    "Rh4#"
+   ],
+   "hint": "Nicht jedes Schach ist der beste Zug. Nimm dem König zuerst Felder weg.",
+   "explain": "Matt in 3 – berechnet mit der eingebauten Endspiel-Datenbank. Turm und König arbeiten zusammen: Der König nimmt Felder weg, die der Turm gibt das Matt."
+  },
+  {
+   "id": "r-tbt3-2",
+   "rating": 1350,
+   "motif": "matt",
+   "title": "Turmmatt in 3",
+   "fen": "8/8/8/3RK3/7k/8/8/8 w - - 0 1",
+   "moves": [
+    "Kf4",
+    "Kh3",
+    "Rd2",
+    "Kh4",
+    "Rh2#"
+   ],
+   "hint": "Nicht jedes Schach ist der beste Zug. Nimm dem König zuerst Felder weg.",
+   "explain": "Matt in 3 – berechnet mit der eingebauten Endspiel-Datenbank. Turm und König arbeiten zusammen: Der König nimmt Felder weg, die der Turm gibt das Matt."
+  },
+  {
+   "id": "r-tbd1-1",
+   "rating": 600,
+   "motif": "matt",
+   "title": "Damenmatt in 1",
+   "fen": "K7/8/k7/8/8/8/q7/8 b - - 0 1",
+   "moves": [
+    "Qg8#"
+   ],
+   "hint": "Ein Zug genügt.",
+   "explain": "Matt in 1 – berechnet mit der eingebauten Endspiel-Datenbank. Dame und König arbeiten zusammen: Der König nimmt Felder weg, die Dame gibt das Matt."
+  }
+ ],
+ "tactics": [
+  {
+   "id": "t-gabel-1",
+   "motif": "gabel",
+   "rating": 700,
+   "fen": "5rk1/pp3ppp/2q5/3N4/8/8/PP3PPP/5RK1 w - - 0 1",
+   "moves": [
+    "Ne7+",
+    "Kh8",
+    "Nxc6"
+   ],
+   "hint": "Welches Feld greift König und Dame gleichzeitig an?",
+   "explain": "Ne7+ gibt Schach und greift die Dame c6 an. Nach dem Königszug schlägt der Springer die Dame."
+  },
+  {
+   "id": "t-gabel-2",
+   "motif": "gabel",
+   "rating": 850,
+   "fen": "r5k1/ppp2ppp/3b1n2/8/3PP3/8/PP3PPP/R5K1 w - - 0 1",
+   "moves": [
+    "e5"
+   ],
+   "hint": "Auch ein Bauer kann gabeln.",
+   "explain": "Der Bauer e5 greift Läufer d6 und Springer f6 gleichzeitig an. Schwarz kann nur eine Figur retten."
+  },
+  {
+   "id": "t-gabel-3",
+   "motif": "gabel",
+   "rating": 900,
+   "fen": "rn1q3k/pp4pp/8/4N3/8/8/PP2QPPP/6K1 w - - 0 1",
+   "moves": [
+    "Nf7+",
+    "Kg8",
+    "Nxd8"
+   ],
+   "hint": "Ein Springerschach trifft auch die Dame.",
+   "explain": "Nf7+ ist eine Königsgabel: Schach auf h8 und Angriff auf die Dame d8."
+  },
+  {
+   "id": "t-gabel-4",
+   "motif": "gabel",
+   "rating": 950,
+   "fen": "r1b1r1k1/pp3ppp/8/3N4/8/7P/PP3PPK/8 w - - 0 1",
+   "moves": [
+    "Nc7"
+   ],
+   "hint": "Zwei Türme stehen auf Springerfeldern.",
+   "explain": "Der Springer c7 greift beide Türme an. Weil der Läufer c8 zwischen ihnen steht, decken sie sich nicht gegenseitig."
+  },
+  {
+   "id": "t-gabel-5",
+   "motif": "gabel",
+   "rating": 800,
+   "fen": "6k1/pp3ppp/8/8/3n4/2P5/5PPP/R3K3 b - - 0 1",
+   "moves": [
+    "Nc2+",
+    "Kd2",
+    "Nxa1"
+   ],
+   "hint": "Du spielst Schwarz. Wo greift der Springer König und Turm an?",
+   "explain": "…Sc2+ gibt Schach und greift den Turm a1 an. Danach schlägt Schwarz den Turm."
+  },
+  {
+   "id": "t-fessel-1",
+   "motif": "fesselung",
+   "rating": 700,
+   "fen": "r5k1/pp3qpp/8/8/8/1P6/P4PPP/R4BK1 w - - 0 1",
+   "moves": [
+    "Bc4"
+   ],
+   "hint": "Dame und König stehen auf einer Diagonale.",
+   "explain": "Lc4 fesselt die Dame an den König. Sie kann nicht mehr fliehen, und wenn sie den Läufer schlägt, nimmt der Bauer b3 zurück."
+  },
+  {
+   "id": "t-fessel-2",
+   "motif": "fesselung",
+   "rating": 900,
+   "fen": "r3k3/pp3ppp/3p4/4n3/8/8/PP3PPP/4R1K1 w - - 0 1",
+   "moves": [
+    "f4"
+   ],
+   "hint": "Der Springer e5 darf nicht ziehen. Greif ihn an!",
+   "explain": "Der Springer ist an den König gefesselt (Turm e1). f4 greift ihn an, und er kann nicht ausweichen."
+  },
+  {
+   "id": "t-fessel-3",
+   "motif": "fesselung",
+   "rating": 1000,
+   "fen": "r3k2r/pp2nppp/8/3b4/2B5/8/PP3PPP/4R1K1 w - - 0 1",
+   "moves": [
+    "Bxd5"
+   ],
+   "hint": "Wer deckt den Läufer d5 wirklich?",
+   "explain": "Der Läufer d5 scheint vom Springer e7 gedeckt. Doch der Springer ist an den König gefesselt und darf nicht zurückschlagen."
+  },
+  {
+   "id": "t-fessel-4",
+   "motif": "fesselung",
+   "rating": 1000,
+   "fen": "r1b2rk1/pp3ppp/5n2/8/5P2/8/PPP1Q1PP/R2K3R b - - 0 1",
+   "moves": [
+    "Bg4"
+   ],
+   "hint": "Du spielst Schwarz. Dame und König stehen auf einer Diagonale.",
+   "explain": "…Lg4 fesselt die weiße Dame an den König. Schlägt sie den Läufer, nimmt der Springer f6 zurück."
+  },
+  {
+   "id": "t-fessel-5",
+   "motif": "fesselung",
+   "rating": 1100,
+   "fen": "7k/pp4rp/8/8/8/8/PBP2P1P/1K1R4 w - - 0 1",
+   "moves": [
+    "Rd8#"
+   ],
+   "hint": "Der Turm g7 ist gefesselt – kann er noch dazwischenziehen?",
+   "explain": "Der Turm g7 ist durch den Läufer b2 an den König gefesselt. Er darf nicht nach g8 ziehen. Td8 ist deshalb matt."
+  },
+  {
+   "id": "t-spiess-1",
+   "motif": "spiess",
+   "rating": 800,
+   "fen": "4q3/5ppp/p1k5/8/8/8/5PPP/3B2K1 w - - 0 1",
+   "moves": [
+    "Ba4+",
+    "Kc5",
+    "Bxe8"
+   ],
+   "hint": "König und Dame stehen auf einer Diagonale.",
+   "explain": "La4+ gibt Schach. Der König muss die Diagonale verlassen, dann schlägt der Läufer die Dame e8."
+  },
+  {
+   "id": "t-spiess-2",
+   "motif": "spiess",
+   "rating": 900,
+   "fen": "r5k1/pp3ppp/8/8/3K4/8/PP4PP/3Q4 b - - 0 1",
+   "moves": [
+    "Rd8+",
+    "Ke3",
+    "Rxd1"
+   ],
+   "hint": "Du spielst Schwarz. König und Dame stehen auf der d-Linie.",
+   "explain": "…Td8+ ist ein Spieß: Der König muss die d-Linie verlassen, dann fällt die Dame d1."
+  },
+  {
+   "id": "t-spiess-3",
+   "motif": "spiess",
+   "rating": 1000,
+   "fen": "2q5/ppp5/6p1/5k2/8/2Q5/5PPP/6K1 w - - 0 1",
+   "moves": [
+    "Qh3+",
+    "Ke5",
+    "Qxc8"
+   ],
+   "hint": "Suche ein Schach auf der Diagonale h3–c8.",
+   "explain": "Dh3+ trifft König f5 und dahinter die Dame c8. Der König weicht aus, und die Dame fällt."
+  },
+  {
+   "id": "t-spiess-4",
+   "motif": "spiess",
+   "rating": 900,
+   "fen": "4q3/pp4pp/8/8/4k3/8/1P3PPP/R5K1 w - - 0 1",
+   "moves": [
+    "Re1+",
+    "Kd5",
+    "Rxe8"
+   ],
+   "hint": "König und Dame stehen auf der e-Linie.",
+   "explain": "Te1+ gibt Schach auf der e-Linie. Der König muss weg, und der Turm schlägt die Dame e8."
+  },
+  {
+   "id": "t-spiess-5",
+   "motif": "spiess",
+   "rating": 1200,
+   "fen": "6k1/pp2bppp/8/8/8/1PK5/P4PPP/R7 b - - 0 1",
+   "moves": [
+    "Bf6+"
+   ],
+   "hint": "Du spielst Schwarz. König und Turm stehen auf der langen Diagonale.",
+   "explain": "…Lf6+ ist ein Spieß: Der König muss die Diagonale verlassen, und der Läufer schlägt den Turm a1."
+  },
+  {
+   "id": "t-abzug-1",
+   "motif": "abzug",
+   "rating": 800,
+   "fen": "4k3/pp3ppp/q7/8/4N3/8/5PPP/4R1K1 w - - 0 1",
+   "moves": [
+    "Nc5+"
+   ],
+   "hint": "Der Springer steht dem Turm im Weg.",
+   "explain": "Sc5+ ist Abzugsschach: Der Turm e1 gibt Schach, und der Springer greift die Dame a6 an."
+  },
+  {
+   "id": "t-abzug-2",
+   "motif": "abzug",
+   "rating": 900,
+   "fen": "1q3r1k/pp3p1p/6p1/8/3N4/8/PB3PPP/R5K1 w - - 0 1",
+   "moves": [
+    "Nc6+"
+   ],
+   "hint": "Der Läufer b2 zielt auf den König, nur der Springer steht dazwischen.",
+   "explain": "Sc6+ öffnet die Diagonale des Läufers b2 (Schach) und greift die Dame b8 an."
+  },
+  {
+   "id": "t-abzug-3",
+   "motif": "abzug",
+   "rating": 1000,
+   "fen": "6k1/ppr2pqp/6p1/8/3R4/7P/PB3PP1/6K1 w - - 0 1",
+   "moves": [
+    "Rd8+"
+   ],
+   "hint": "Der Turm d4 steht vor dem Läufer b2. Zieht er weg, greift der Läufer die Dame an.",
+   "explain": "Td8+ gibt Schach und öffnet die Diagonale: Nach der Abwehr des Schachs schlägt der Läufer die Dame g7."
+  },
+  {
+   "id": "t-abzug-4",
+   "motif": "abzug",
+   "rating": 1000,
+   "fen": "3r2k1/pb3ppp/8/3n4/8/P5P1/1P3P1P/1Q3R1K b - - 0 1",
+   "moves": [
+    "Nc3+"
+   ],
+   "hint": "Du spielst Schwarz. Der Läufer b7 zielt auf den König h1.",
+   "explain": "…Sc3+ ist Abzugsschach durch den Läufer b7, und der Springer greift die Dame b1 an."
+  },
+  {
+   "id": "t-abzug-5",
+   "motif": "abzug",
+   "rating": 1100,
+   "fen": "r2q1rk1/pp3ppp/8/8/8/3B4/PP3PPP/3R2K1 w - - 0 1",
+   "moves": [
+    "Bxh7+",
+    "Kxh7",
+    "Rxd8"
+   ],
+   "hint": "Der Läufer d3 steht vor dem Turm d1 – und gegenüber steht die Dame d8.",
+   "explain": "Lxh7+ gibt Schach und öffnet die d-Linie. Nach dem Königszug schlägt der Turm die Dame."
+  },
+  {
+   "id": "t-doppel-1",
+   "motif": "doppelangriff",
+   "rating": 700,
+   "fen": "5rk1/p5pp/1p6/1n6/8/1P5P/P4PP1/3Q2K1 w - - 0 1",
+   "moves": [
+    "Qd5+"
+   ],
+   "hint": "Ein Damenschach mit zweitem Ziel.",
+   "explain": "Dd5+ gibt Schach und greift zugleich den Springer b5 an. Nach Kh8 schlägt die Dame den Springer."
+  },
+  {
+   "id": "t-doppel-2",
+   "motif": "doppelangriff",
+   "rating": 800,
+   "fen": "r2qk2r/ppp1pppp/3p1n2/8/7b/2PPP3/PP3PPP/RNBQ1RK1 w - - 0 1",
+   "moves": [
+    "Qa4+"
+   ],
+   "hint": "Die Dame kann Schach geben und auf der 4. Reihe etwas angreifen.",
+   "explain": "Da4+ gibt Schach und greift den Läufer h4 an. Nach der Abwehr des Schachs schlägt die Dame den Läufer."
+  },
+  {
+   "id": "t-doppel-3",
+   "motif": "doppelangriff",
+   "rating": 900,
+   "fen": "2b2rk1/pp2qppp/8/Q7/8/P1P3P1/1P3P1P/1K5R b - - 0 1",
+   "moves": [
+    "Qe4+"
+   ],
+   "hint": "Du spielst Schwarz. Ein Damenschach auf der Diagonale nach b1 – und was steht auf der anderen Diagonale?",
+   "explain": "…De4+ gibt Schach und greift gleichzeitig den Turm h1 an. Nach der Abwehr des Schachs fällt der Turm."
+  },
+  {
+   "id": "t-doppel-4",
+   "motif": "doppelangriff",
+   "rating": 900,
+   "fen": "rnbq1rk1/pp1pbppp/2p2n2/4N3/8/3P4/PPP2PPP/RNBQKB1R b - - 0 1",
+   "moves": [
+    "Qa5+"
+   ],
+   "hint": "Du spielst Schwarz. Ein Schach auf der Diagonale a5–e1.",
+   "explain": "…Da5+ gibt Schach und greift den ungedeckten Springer e5 an."
+  },
+  {
+   "id": "t-doppel-5",
+   "motif": "doppelangriff",
+   "rating": 1300,
+   "fen": "r4rk1/ppp1qppp/3b4/8/Q7/1R6/P1P2PPP/RN3BK1 b - - 0 1",
+   "moves": [
+    "Qe5"
+   ],
+   "hint": "Du spielst Schwarz. Drohe Matt und greife gleichzeitig den Turm a1 an.",
+   "explain": "…De5 droht Dxh2 matt (gedeckt vom Läufer d6) und greift den Turm a1 an. Weiß kann nicht beides verhindern."
+  },
+  {
+   "id": "t-grund-1",
+   "motif": "grundreihe",
+   "rating": 600,
+   "fen": "6k1/1b3ppp/p7/1p6/2n5/3B4/PP3PPP/4R1K1 w - - 0 1",
+   "moves": [
+    "Re8#"
+   ],
+   "hint": "Der König hat keine Luft.",
+   "explain": "Te8 ist matt: Die eigenen Bauern versperren dem König die Flucht."
+  },
+  {
+   "id": "t-grund-2",
+   "motif": "grundreihe",
+   "rating": 900,
+   "fen": "4r1k1/pp1q1ppp/2p5/8/8/8/PP2QPPP/4R1K1 w - - 0 1",
+   "moves": [
+    "Qxe8+",
+    "Qxe8",
+    "Rxe8#"
+   ],
+   "hint": "Zwei schwere Figuren auf der e-Linie gegen zwei Verteidiger.",
+   "explain": "Dxe8+ zwingt Dxe8, danach setzt Txe8 matt."
+  },
+  {
+   "id": "t-grund-3",
+   "motif": "grundreihe",
+   "rating": 800,
+   "fen": "3r2k1/pp3ppp/2n5/8/8/8/3R1PPP/3R2K1 w - - 0 1",
+   "moves": [
+    "Rxd8+",
+    "Nxd8",
+    "Rxd8#"
+   ],
+   "hint": "Zwei Türme gegen einen.",
+   "explain": "Txd8+ Sxd8 Txd8 matt: Der zweite Turm kommt auf die Grundreihe."
+  },
+  {
+   "id": "t-grund-4",
+   "motif": "grundreihe",
+   "rating": 1100,
+   "fen": "4r1k1/pp3ppp/8/1q6/1b6/8/PPQ2PPP/5RK1 b - - 0 1",
+   "moves": [
+    "Qxf1+",
+    "Kxf1",
+    "Re1#"
+   ],
+   "hint": "Du spielst Schwarz. Opfere, um den Turm f1 wegzulocken.",
+   "explain": "…Dxf1+ Kxf1 Te1 matt: Der Läufer b4 deckt e1."
+  },
+  {
+   "id": "t-grund-5",
+   "motif": "grundreihe",
+   "rating": 1000,
+   "fen": "3r2k1/pp1r1ppp/2b5/8/8/1P6/PB3PPP/2R3K1 b - - 0 1",
+   "moves": [
+    "Rd1+",
+    "Rxd1",
+    "Rxd1#"
+   ],
+   "hint": "Du spielst Schwarz. Die Türme auf der d-Linie sind stärker als der eine weiße Turm.",
+   "explain": "…Td1+ Txd1 Txd1 matt."
+  },
+  {
+   "id": "t-erstickt-1",
+   "motif": "erstickt",
+   "rating": 700,
+   "fen": "6rk/pp4pp/1q6/4N3/8/8/P4PPP/R5K1 w - - 0 1",
+   "moves": [
+    "Nf7#"
+   ],
+   "hint": "Der König hat kein freies Feld.",
+   "explain": "Sf7 ist matt: Turm g8 und die Bauern sperren den eigenen König ein."
+  },
+  {
+   "id": "t-erstickt-2",
+   "motif": "erstickt",
+   "rating": 1000,
+   "fen": "4r2k/ppp3pp/1q5N/3Q4/8/8/PP3PPP/6K1 w - - 0 1",
+   "moves": [
+    "Qg8+",
+    "Rxg8",
+    "Nf7#"
+   ],
+   "hint": "Ein Damenopfer auf g8.",
+   "explain": "Dg8+! Der König darf nicht schlagen (Springer h6 deckt g8), also Txg8 – und Sf7 ist Erstickungsmatt."
+  },
+  {
+   "id": "t-erstickt-3",
+   "motif": "erstickt",
+   "rating": 1700,
+   "fen": "4r2k/ppp3pp/3q4/6N1/2Q5/8/PP3PPP/6K1 w - - 0 1",
+   "moves": [
+    "Nf7+",
+    "Kg8",
+    "Nh6+",
+    "Kh8",
+    "Qg8+",
+    "Rxg8",
+    "Nf7#"
+   ],
+   "hint": "Das berühmte Philidor-Vermächtnis: Springer und Dame arbeiten zusammen.",
+   "explain": "Sf7+ Kg8, Sh6+ (Doppelschach) Kh8, Dg8+ Txg8, Sf7 matt."
+  },
+  {
+   "id": "t-erstickt-4",
+   "motif": "erstickt",
+   "rating": 1300,
+   "fen": "r5k1/p4ppp/8/2q5/Q7/7n/PP4PP/4R2K b - - 0 1",
+   "moves": [
+    "Qg1+",
+    "Rxg1",
+    "Nf2#"
+   ],
+   "hint": "Du spielst Schwarz. Der weiße König ist eingemauert.",
+   "explain": "…Dg1+! Der König darf nicht schlagen (Springer h3), also Txg1 – und …Sf2 ist Erstickungsmatt."
+  },
+  {
+   "id": "t-erstickt-5",
+   "motif": "erstickt",
+   "rating": 700,
+   "fen": "kr6/pp3pp1/8/3N4/8/8/5PPP/6K1 w - - 0 1",
+   "moves": [
+    "Nc7#"
+   ],
+   "hint": "Auch am Damenflügel kann ein König ersticken.",
+   "explain": "Sc7 ist matt: Turm b8 und Bauern a7, b7 nehmen dem König alle Felder."
+  },
+  {
+   "id": "t-ungedeckt-1",
+   "motif": "ungedeckt",
+   "rating": 500,
+   "fen": "5rk1/pp3ppp/4p3/8/6n1/2N5/PP3PPP/3Q2K1 w - - 0 1",
+   "moves": [
+    "Qxg4"
+   ],
+   "hint": "Schau auf die Diagonale d1–h5.",
+   "explain": "Der Springer g4 ist von keiner schwarzen Figur gedeckt. Dxg4 gewinnt ihn."
+  },
+  {
+   "id": "t-ungedeckt-2",
+   "motif": "ungedeckt",
+   "rating": 600,
+   "fen": "6k1/pp3ppp/4p3/3n4/b7/2N5/PP3PPP/6K1 w - - 0 1",
+   "moves": [
+    "Nxa4"
+   ],
+   "hint": "Zwei Figuren kannst du schlagen. Welche ist wirklich ungedeckt?",
+   "explain": "Sxa4 gewinnt einen Läufer. Sxd5 dagegen wäre nur ein Tausch, weil der Bauer e6 zurückschlägt."
+  },
+  {
+   "id": "t-ungedeckt-3",
+   "motif": "ungedeckt",
+   "rating": 600,
+   "fen": "6k1/pp1q1ppp/8/8/N7/7P/5PP1/4Q1K1 b - - 0 1",
+   "moves": [
+    "Qxa4"
+   ],
+   "hint": "Du spielst Schwarz. Welche weiße Figur hängt?",
+   "explain": "Der Springer a4 ist von nichts gedeckt. …Dxa4 gewinnt ihn."
+  },
+  {
+   "id": "t-ungedeckt-4",
+   "motif": "ungedeckt",
+   "rating": 800,
+   "fen": "6k1/pp3pp1/4p3/7p/2b3n1/8/PP2QPPP/1N4K1 w - - 0 1",
+   "moves": [
+    "Qxc4"
+   ],
+   "hint": "Zwei schwarze Figuren stehen in der Nähe deiner Dame. Welche ist frei?",
+   "explain": "Der Läufer c4 ist ungedeckt, Dxc4 gewinnt ihn. Der Springer g4 wäre vom Bauern h5 gedeckt."
+  },
+  {
+   "id": "t-ungedeckt-5",
+   "motif": "ungedeckt",
+   "rating": 900,
+   "fen": "r3k2r/pp3ppp/2p5/3n4/B7/8/PP3PPP/3R2K1 w - - 0 1",
+   "moves": [
+    "Rxd5"
+   ],
+   "hint": "Der Springer d5 sieht gedeckt aus. Ist er es wirklich?",
+   "explain": "Der Bauer c6 ist an den König gefesselt (Läufer a4) und darf nicht zurückschlagen. Der Springer d5 ist in Wahrheit ungedeckt."
+  }
+ ],
+ "endgames": [
+  {
+   "id": "e-dame",
+   "name": "Matt mit der Dame",
+   "group": "Grundmatts",
+   "stufe": "anfaenger",
+   "type": "spielen",
+   "goal": "gewinn",
+   "fen": "8/8/8/4k3/8/8/8/3QK3 w - - 0 1",
+   "intro": "König und Dame gegen König ist immer gewonnen. Der Plan: Mit der Dame dem König Felder wegnehmen (immer einen Springerzug Abstand), bis er am Rand steht. Dann holst du deinen eigenen König dazu und setzt matt. Vorsicht vor Patt: Der gegnerische König muss immer noch einen Zug haben, solange du nicht Schach gibst.",
+   "explain": "Geschafft! Merke: erst den König mit der Dame an den Rand drängen, dann den eigenen König holen."
+  },
+  {
+   "id": "e-patt",
+   "name": "Patt vermeiden",
+   "group": "Grundmatts",
+   "stufe": "anfaenger",
+   "type": "spielen",
+   "goal": "gewinn",
+   "fen": "8/k7/8/2KQ4/8/8/8/8 w - - 0 1",
+   "intro": "Der König steht schon am Rand. Jetzt passieren die meisten Fehler: Hat der Gegner keinen legalen Zug mehr und steht nicht im Schach, ist das Patt – und nur remis! Lass dem König immer ein Feld, bis dein König nah genug ist.",
+   "explain": "Sehr gut, kein Patt! Faustregel: Wenn der König nur noch zwei Felder hat, zuerst den eigenen König heranholen."
+  },
+  {
+   "id": "e-turm",
+   "name": "Matt mit dem Turm",
+   "group": "Grundmatts",
+   "stufe": "anfaenger",
+   "type": "spielen",
+   "goal": "gewinn",
+   "fen": "8/8/8/4k3/8/8/8/4K2R w - - 0 1",
+   "intro": "König und Turm gegen König ist ebenfalls immer gewonnen, dauert aber länger. Der Turm sperrt eine Reihe oder Linie ab, und der eigene König hilft, den gegnerischen König Schritt für Schritt an den Rand zu drängen. Wichtig ist die Opposition: Stehen sich die Könige gegenüber, gibt der Turm Schach und drängt weiter.",
+   "explain": "Matt! Die Technik: Turm als Sperre, König als Helfer, Schach geben, wenn die Könige sich gegenüberstehen."
+  },
+  {
+   "id": "e-quadrat",
+   "name": "Die Quadratregel",
+   "group": "Bauernendspiele",
+   "stufe": "anfaenger",
+   "type": "spielen",
+   "goal": "remis",
+   "fen": "8/8/8/4k3/P7/8/8/7K b - - 0 1",
+   "intro": "Du spielst Schwarz und musst den Bauern a4 einholen. Die Quadratregel: Zeichne in Gedanken ein Quadrat vom Bauern bis zur Umwandlungsreihe (hier a4–e4–e8–a8). Steht dein König darin (oder kann er mit seinem Zug hinein), holt er den Bauern ein. Zieh also direkt in Richtung Bauer!",
+   "explain": "Gut gemacht, der Bauer ist gestoppt. Mit der Quadratregel weißt du sofort, ob ein König einen Freibauern noch einholt."
+  },
+  {
+   "id": "e-opposition",
+   "name": "Opposition halten",
+   "group": "Bauernendspiele",
+   "stufe": "fortgeschritten",
+   "type": "spielen",
+   "goal": "remis",
+   "fen": "4k3/8/8/4K3/4P3/8/8/8 b - - 0 1",
+   "intro": "Du spielst Schwarz und willst remis halten. Der Schlüssel ist die Opposition: Die Könige stehen sich mit einem Feld Abstand gegenüber, und der Gegner muss ziehen. Dann muss sein König zur Seite und kommt nicht weiter. Bleib vor dem Bauern und nimm die Opposition, sobald es geht.",
+   "explain": "Remis gehalten! Wer die Opposition hat, bestimmt in Bauernendspielen, ob der König durchkommt."
+  },
+  {
+   "id": "e-schluessel",
+   "name": "Schlüsselfelder erobern",
+   "group": "Bauernendspiele",
+   "stufe": "fortgeschritten",
+   "type": "spielen",
+   "goal": "gewinn",
+   "fen": "8/8/4k3/8/4K3/8/4P3/8 w - - 0 1",
+   "intro": "Du spielst Weiß und willst gewinnen. Das Geheimnis sind die Schlüsselfelder: Erreicht dein König eines davon, gewinnt der Bauer. Bei einem Bauern auf e2 sind es d4, e4 und f4 – dein König steht schon auf e4! Jetzt musst du weitere Schlüsselfelder erobern, ohne den Bauern zu früh zu ziehen. Der Bauer hat Reservezüge, mit denen du die Opposition drehen kannst.",
+   "explain": "Gewonnen! Erst die Schlüsselfelder, dann läuft der Bauer. Ein Bauernzug als Reservetempo kann die Opposition drehen."
+  },
+  {
+   "id": "e-randbauer",
+   "name": "Randbauer: ab in die Ecke",
+   "group": "Bauernendspiele",
+   "stufe": "fortgeschritten",
+   "type": "spielen",
+   "goal": "remis",
+   "fen": "8/2k5/8/PK6/8/8/8/8 b - - 0 1",
+   "intro": "Du spielst Schwarz. Gegen einen Randbauern (a- oder h-Bauer) ist das Endspiel remis, wenn dein König die Ecke vor dem Bauern erreicht. Von dort kann er nicht mehr vertrieben werden. Auf direktem Weg in die Ecke!",
+   "explain": "Remis! Merke: Erreicht der verteidigende König die Ecke vor dem Randbauern, ist es fast immer remis."
+  },
+  {
+   "id": "e-lucena",
+   "name": "Lucena: der Brückenbau",
+   "group": "Turmendspiele",
+   "stufe": "profi",
+   "type": "lehrzug",
+   "goal": "gewinn",
+   "fen": "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1",
+   "intro": "Die wichtigste Gewinnstellung im Turmendspiel. Dein Bauer steht auf der 7. Reihe, dein König davor, der schwarze König ist abgeschnitten. Du willst mit dem König heraus, aber der schwarze Turm gibt dann Schach von der Seite. Die Lösung: Du baust mit deinem Turm eine „Brücke“ auf der 4. Reihe.",
+   "moves": [
+    "Rd1+",
+    "Ke7",
+    "Rd4",
+    "Ra1",
+    "Kc7",
+    "Rc1+",
+    "Kb6",
+    "Rb1+",
+    "Kc6",
+    "Rc1+",
+    "Kb5",
+    "Rb1+",
+    "Rb4"
+   ],
+   "comments": {
+    "1": "Zuerst den schwarzen König noch eine Linie weiter wegdrängen.",
+    "3": "Der Brückenbau: Der Turm geht auf die 4. Reihe. Später stellt er sich zwischen König und Schachgebote.",
+    "5": "Jetzt kommt der König heraus.",
+    "7": "Der König nähert sich dem Turm auf der 4. Reihe.",
+    "9": "Weiter Richtung b5.",
+    "11": "Noch ein Schritt.",
+    "13": "Die Brücke: Der Turm blockiert das Schach, und der Bauer wird Dame."
+   },
+   "explain": "Das war die Lucena-Stellung. Wenn du sie kennst, gewinnst du viele Turmendspiele, die andere remis geben."
+  },
+  {
+   "id": "e-philidor",
+   "name": "Philidor: Remis mit dem Turm",
+   "group": "Turmendspiele",
+   "stufe": "profi",
+   "type": "lehrzug",
+   "goal": "remis",
+   "fen": "4k3/7R/1r6/3KP3/8/8/8/8 b - - 0 1",
+   "intro": "Die wichtigste Remisstellung im Turmendspiel. Du spielst Schwarz und hast einen Bauern weniger. Dein König steht vor dem Bauern, dein Turm auf der 6. Reihe hält den weißen König auf. Erst wenn der Bauer auf die 6. Reihe zieht, geht der Turm zurück und gibt Schach von hinten.",
+   "moves": [
+    "Ra6",
+    "e6",
+    "Ra1",
+    "Kd6",
+    "Rd1+",
+    "Ke5",
+    "Re1+",
+    "Kd5",
+    "Rd1+"
+   ],
+   "comments": {
+    "1": "Warten auf der 6. Reihe: Der weiße König kommt nicht nach vorne.",
+    "3": "Jetzt hat der weiße König keinen Schutz mehr vor Schachs. Der Turm geht ganz nach hinten.",
+    "5": "Schach von hinten.",
+    "7": "Und weiter Schach. Der weiße König findet kein Versteck.",
+    "9": "Remis durch Dauerschach."
+   },
+   "explain": "Das war die Philidor-Verteidigung: Turm auf die 6. Reihe, und wenn der Bauer kommt, Schach von hinten."
+  },
+  {
+   "id": "e-reti",
+   "name": "Réti: zwei Ziele auf einmal",
+   "group": "Bauernendspiele",
+   "stufe": "profi",
+   "type": "lehrzug",
+   "goal": "remis",
+   "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+   "intro": "Eine berühmte Studie von Richard Réti (1921). Dein König scheint hoffnungslos weit weg: Er holt den Bauern h5 nicht ein, und dein Bauer c6 fällt auch. Doch der König läuft diagonal und verfolgt dabei zwei Ziele gleichzeitig.",
+   "moves": [
+    "Kg7",
+    "h4",
+    "Kf6",
+    "Kb6",
+    "Ke5",
+    "h3",
+    "Kd6",
+    "h2",
+    "c7",
+    "h1=Q",
+    "c8=Q"
+   ],
+   "comments": {
+    "1": "Diagonal Richtung Zentrum: Der König nähert sich beiden Bauern gleichzeitig.",
+    "3": "Weiter diagonal. Jetzt droht der König, ins Quadrat des Bauern h4 zu kommen.",
+    "5": "Das Wunder: Schlägt Schwarz c6, ist der König im Quadrat des h-Bauern und holt ihn ein.",
+    "7": "Jetzt unterstützt der König den eigenen Bauern.",
+    "9": "Der Bauer läuft.",
+    "11": "Beide werden Dame: remis."
+   },
+   "explain": "Die Réti-Studie zeigt: Ein König kann auf der Diagonale zwei Aufgaben gleichzeitig erfüllen."
+  }
+ ]
+}

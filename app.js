@@ -1,4 +1,5 @@
-/* Eröffnungstrainer 1.2 – Heute, Theorie, Training, Fallen, Gegenseite, eigene Eröffnungen, Stufen, Import, Ergänzungen */
+/* Eröffnungstrainer 1.3 – Heute, Theorie, Training, Fallen, Gegenseite, eigene Eröffnungen, Stufen, Import, Ergänzungen;
+   Rätsel, Taktik und Endspiele stehen in uebungen.js */
 (function () {
   'use strict';
   const { Chess, toGerman, squareName, parseSquare } = window.ChessCore;
@@ -11,7 +12,7 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   };
-  const APP_VERSION = '1.2';
+  const APP_VERSION = '1.3.1';
   const PROG_KEY = 'et-progress-v1';   /* Schlüssel bleibt gleich, damit der Lernstand aus 1.0 übernommen wird */
   const CUSTOM_KEY = 'et-custom-v1';
   let progress = normalizeProgress(store.get(PROG_KEY, null));
@@ -22,6 +23,11 @@
     return p;
   }
   const saveProgress = () => store.set(PROG_KEY, progress);
+  /* Übungstage (für die Serie in der Statistik) */
+  const DAYS_KEY = 'et-days-v1';
+  const dayKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const getDays = () => { const d = store.get(DAYS_KEY, []); return Array.isArray(d) ? d.filter(x => typeof x === 'string') : []; };
+  function markDay() { const d = getDays(), k = dayKey(); if (!d.includes(k)) { d.push(k); store.set(DAYS_KEY, d.slice(-1000)); } }
 
   /* ---------- Farbschema ---------- */
   const THEMES = ['auto', 'light', 'dark'];
@@ -399,7 +405,7 @@
     else { s.fails++; s.box = 0; }
     s.due = Date.now() + HOURS[s.box] * 3.6e6;
     map[key] = s;
-    saveProgress();
+    saveProgress(); markDay();
     return s;
   }
   const nextText = s => s.box === 0 ? 'Sie kommt gleich wieder dran.' : s.box >= 2 ? 'Sitzt. Sie kommt später zur Auffrischung wieder.' : 'Noch einmal fehlerfrei, dann sitzt sie.';
@@ -410,17 +416,29 @@
     $$('.view').forEach(v => { v.hidden = v.id !== id; });
     window.scrollTo({ top: 0 });
   }
-  function markTab(view) { $$('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.view === view))); }
+  function markTab(view) { $$('.tab').forEach(t => { const on = t.dataset.view === view; t.setAttribute('aria-selected', String(on)); if (on && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }); }
   function setTab(view) {
     if (TR.running && view !== 'training') stopRun();
+    if (window.ETPlus) window.ETPlus.stop();
     currentView = view;
     markTab(view);
     if (view === 'heute') { renderToday(); show('view-heute'); }
     if (view === 'theorie') { if (TH.op && !OPS[TH.op.id]) TH.op = null; if (!TH.op) renderList(); show(TH.op ? 'view-theorie-op' : 'view-theorie-list'); }
     if (view === 'training') { if (TR.running) show('view-training-run'); else { renderSetup(); show('view-training-setup'); } }
-    if (view === 'eigene') { if (ED.open) show('view-editor'); else { renderCustomList(); show('view-eigene-list'); } }
+    if (view === 'eigene') { if (ED.open) show('view-editor'); else { renderCustomList(); if (window.ETPlus) window.ETPlus.renderPacks(); show('view-eigene-list'); } }
     if (view === 'statistik') { renderStats(); show('view-statistik'); }
+    if ((view === 'raetsel' || view === 'taktik' || view === 'endspiele') && window.ETPlus) window.ETPlus.show(view);
   }
+  /* Schnittstelle für uebungen.js */
+  const PLUS_TAB = { uebung: null, 'taktik-motiv': 'taktik', endspiel: 'endspiele' };
+  window.ETCore = {
+    Board, store, esc, $, $$, markDay, days: getDays,
+    showView: id => show(id),
+    goTab: v => setTab(v),
+    enter(v) { if (TR.running) stopRun(); const tab = PLUS_TAB[v] || currentView; if (PLUS_TAB[v]) currentView = tab; markTab(currentView); show('view-' + v); },
+    openImport() { setTab('eigene'); const p = $('#imp-panel'); p.hidden = false; p.scrollIntoView({ block: 'start' }); $('#imp-text').focus({ preventScroll: true }); },
+    confirmPack: null
+  };
 
   /* ================= HEUTE ================= */
   function allLines() {
@@ -470,6 +488,7 @@
     $('#today-plan').textContent = `Heute: ${nLines} Variante${nLines === 1 ? '' : 'n'}${nTrap ? ' und 1 Falle' : ''}, etwa ${Math.max(3, Math.round(items.length * 0.7))} Minuten.`;
     const fails = Object.keys(progress.fails).length;
     $('#today-note').textContent = fails ? `${fails} Variante${fails === 1 ? '' : 'n'} mit Fehlern vom letzten Mal ${fails === 1 ? 'kommt' : 'kommen'} zuerst dran.` : '';
+    if (window.ETPlus) window.ETPlus.renderTodayExtras();
   }
 
   /* ================= THEORIE ================= */
@@ -799,7 +818,7 @@
   function recordMove(correctFirstTry) {
     const s = progress.moves[TR.op.id] || (progress.moves[TR.op.id] = { correct: 0, total: 0, last: 0 });
     s.total++; if (correctFirstTry) s.correct++; s.last = Date.now();
-    saveProgress();
+    saveProgress(); markDay();
   }
   function showResult(perfect, headline, extraHtml, againLabel) {
     TR.finished = true; TR.waiting = false; TR.board.interactive = false;
@@ -1315,6 +1334,17 @@
   function renderImportMsg(html, kind) { const m = $('#imp-msg'); m.className = 'block feedback ' + (kind || ''); m.innerHTML = html; m.hidden = !html; }
   function startOpeningImport(text) {
     $('#imp-conflict').hidden = true; IMP.pending = null;
+    // Übungsdateien (Rätsel, Taktik, Endspiele) gehen an uebungen.js
+    let parsed = null;
+    try { parsed = JSON.parse(text); } catch (e) { /* Fehlermeldung kommt unten */ }
+    if (parsed && window.ETPlus && window.ETPlus.isExerciseFile(parsed)) {
+      const r = window.ETPlus.importData(parsed);
+      window.ETPlus.renderPacks();
+      if (parsed.openings && parsed.openings.length) { startOpeningImport(JSON.stringify({ openings: parsed.openings })); $('#imp-msg').insertAdjacentHTML('afterbegin', r.html); return; }
+      renderImportMsg(r.html + (r.ok ? '<p>Du findest sie unter <strong>Rätsel</strong>, <strong>Taktik</strong> bzw. <strong>Endspiele</strong>.</p>' : ''), r.ok ? 'good' : 'bad');
+      if (r.ok) $('#imp-text').value = '';
+      return;
+    }
     const r = parseOpeningsText(text);
     if (r.errors.length) {
       renderImportMsg(`<p><strong>Nichts importiert.</strong> Bitte korrigiere die Datei:</p><ul>${r.errors.slice(0, 12).map(e => `<li>${esc(e)}</li>`).join('')}</ul>${r.errors.length > 12 ? `<p>… und ${r.errors.length - 12} weitere Fehler.</p>` : ''}`, 'bad');
@@ -1384,10 +1414,11 @@
       html += '</div></div>';
     }
     $('#st-list').innerHTML = html;
+    if (window.ETPlus) window.ETPlus.renderStatsExtras();
   }
 
   function exportProgress() {
-    const text = JSON.stringify({ app: 'eroeffnungstrainer', version: APP_VERSION, exported: new Date().toISOString(), progress, custom: CUSTOM.map(plainCustom), ext: EXT }, null, 1);
+    const text = JSON.stringify({ app: 'eroeffnungstrainer', version: APP_VERSION, exported: new Date().toISOString(), progress, custom: CUSTOM.map(plainCustom), ext: EXT, plus: window.ETPlus ? window.ETPlus.exportState() : undefined, days: getDays() }, null, 1);
     const msg = $('#st-msg');
     try {
       const blob = new Blob([text], { type: 'application/json' });
@@ -1396,7 +1427,7 @@
       a.download = 'eroeffnungstrainer-lernstand-' + new Date().toISOString().slice(0, 10) + '.json';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-      msg.textContent = 'Datei wird heruntergeladen. Sie enthält deinen Lernstand, deine Stufen, eigene und importierte Eröffnungen und deine Ergänzungen. Falls nichts passiert, kopiere den Text unten und speichere ihn als .json-Datei.';
+      msg.textContent = 'Datei wird heruntergeladen. Sie enthält deinen Lernstand (auch Rätsel-Wertung, Taktik und Endspiele), deine Stufen, eigene und importierte Eröffnungen und Übungen und deine Ergänzungen. Falls nichts passiert, kopiere den Text unten und speichere ihn als .json-Datei.';
     } catch (e) { msg.textContent = 'Kopiere den Text unten und speichere ihn als .json-Datei.'; }
     const ta = $('#st-export-text'); ta.hidden = false; ta.value = text;
   }
@@ -1420,6 +1451,8 @@
     indexOps();
     progress = normalizeProgress(p);
     pruneProgress();
+    if (data.plus && window.ETPlus) window.ETPlus.importState(data.plus);
+    if (Array.isArray(data.days)) { const d = new Set(getDays().concat(data.days.filter(x => typeof x === 'string'))); store.set(DAYS_KEY, Array.from(d).sort().slice(-1000)); }
     return { lines: Object.keys(progress.lines).length, added, ext: extN };
   }
   function importProgress(file) {
@@ -1428,7 +1461,7 @@
     reader.onload = () => {
       try {
         const r = importText(reader.result);
-        renderStats(); renderList();
+        renderStats(); renderList(); if (window.ETPlus) window.ETPlus.renderPacks();
         msg.textContent = `Lernstand importiert: ${r.lines} Variante${r.lines === 1 ? '' : 'n'} mit Fortschritt` + (r.added ? `, ${r.added} eigene Eröffnung${r.added === 1 ? '' : 'en'}` : '') + (r.ext ? `, ${r.ext} ergänzte Züge` : '') + '.';
       } catch (e) { msg.textContent = 'Die Datei konnte nicht gelesen werden. Wähle eine Datei, die du im Eröffnungstrainer exportiert hast.'; }
     };
@@ -1578,7 +1611,8 @@
     $('#st-reset-no').addEventListener('click', () => { $('#st-confirm').hidden = true; });
     $('#st-reset-yes').addEventListener('click', () => {
       progress = normalizeProgress({}); saveProgress(); $('#st-confirm').hidden = true;
-      $('#st-msg').textContent = 'Lernstand gelöscht. Deine eigenen Eröffnungen bleiben erhalten.'; renderStats(); renderList();
+      if (window.ETPlus) window.ETPlus.reset();
+      $('#st-msg').textContent = 'Lernstand gelöscht (auch Rätsel-Wertung, Taktik und Endspiele). Eigene Eröffnungen und importierte Übungen bleiben erhalten.'; renderStats(); renderList();
     });
   }
 
@@ -1589,9 +1623,16 @@
     return r.json();
   }
 
+  async function loadExercises() {
+    if (window.UEBUNGEN_DATA) return window.UEBUNGEN_DATA;
+    try { const r = await fetch('uebungen.json', { cache: 'no-cache' }); if (r.ok) return r.json(); } catch (e) { /* offline ohne Cache */ }
+    return {};
+  }
   async function init() {
     $$('.app-version').forEach(e => { e.textContent = APP_VERSION; });
     bind();
+    const ex = await loadExercises();
+    if (window.ETPlusFactory) { window.ETPlus = window.ETPlusFactory(window.ETCore); window.ETPlus.init(ex); }
     try { DATA = await loadData(); }
     catch (e) {
       $('#loading').innerHTML = 'Die Eröffnungsdaten konnten nicht geladen werden. Öffne die App über einen Webserver (siehe Anleitung) oder nutze die Einzeldatei-Version <strong>Eroeffnungstrainer-Einzeldatei.html</strong>.';

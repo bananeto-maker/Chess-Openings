@@ -286,3 +286,35 @@ legend { font-weight: 700; margin-bottom: 6px; }
 #imp-msg ul { margin: 6px 0 0; padding-left: 1.2em; }
 body.ed-extmode .ed-only { display: none !important; }
 .ext-note { background: var(--accent-soft); border-radius: var(--radius); padding: 8px 12px; margin: 0; color: var(--ink); }
+
+/* ---------- Version 1.3: Rätsel, Taktik, Endspiele ---------- */
+/* Acht Bereiche: Reiter scrollen auf schmalen Bildschirmen seitlich */
+.tabs { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tabs::-webkit-scrollbar { display: none; }
+@media (max-width: 719px) { .tab { flex: none; padding: 8px 12px; } }
+@media (min-width: 720px) and (max-width: 1179px) { .tabs { order: 3; width: 100%; } .tab { flex: 1; padding-inline: 8px; } }
+@media (min-width: 1180px) { .tab { padding-inline: 12px; } }
+.px-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.px-card { gap: 8px; align-content: start; }
+.px-card .px-text { color: var(--muted); font-size: 0.92rem; }
+.px-card .st-bar { margin-top: 2px; }
+.px-ok { color: var(--good); font-family: var(--font-body); }
+.px-today { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .px-today { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } }
+.px-daily { display: grid; gap: 6px; align-content: start; background: var(--accent-soft); border-radius: var(--radius); padding: 14px 16px; }
+.px-daily strong { font-family: var(--font-display); font-size: 1.15rem; }
+.px-daily .btn { justify-self: start; margin-top: 4px; }
+.px-daily.done { background: var(--surface); border: 1px solid var(--line); }
+.px-mini .total { padding: 10px 12px; }
+.px-mini .total .n { font-size: 1.4rem; }
+.px-chart { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 10px; max-width: 720px; }
+.px-spark { width: 100%; height: auto; display: block; }
+.px-spark .ln { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.px-spark .base { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.px-spark .dot { fill: var(--accent); }
+.px-spark .tx { fill: var(--muted); font-size: 13px; font-family: var(--font-body); }
+.px-promo { background: var(--warn-soft); border-radius: var(--radius); padding: 10px 12px; }
+.px-promo p { margin: 0; }
+.px-check { display: flex; gap: 8px; align-items: center; font-size: 0.95rem; }
+.px-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.result ul, .feedback ul { margin: 4px 0 0; padding-left: 20px; }

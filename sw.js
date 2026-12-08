@@ -1,8 +1,8 @@
 /* Service Worker: macht die App offline nutzbar. Bei Änderungen VERSION erhöhen. */
-const VERSION = 'v1.2.0';
+const VERSION = 'v1.3.1';
 const CACHE = 'eroeffnungstrainer-' + VERSION;
 const FILES = [
-  './', 'index.html', 'styles.css', 'app.js', 'chess-core.js', 'openings.json',
+  './', 'index.html', 'styles.css', 'app.js', 'chess-core.js', 'endgame-tb.js', 'uebungen.js', 'openings.json', 'uebungen.json',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'
 ];
 
@@ -25,14 +25,15 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Eröffnungsdaten: zuerst Netz (damit Änderungen an openings.json ankommen), sonst Cache
-  if (url.origin === location.origin && url.pathname.endsWith('/openings.json')) {
+  // Daten: zuerst Netz (damit Änderungen an openings.json und uebungen.json ankommen), sonst Cache
+  const dataFile = ['openings.json', 'uebungen.json'].find(f => url.pathname.endsWith('/' + f));
+  if (url.origin === location.origin && dataFile) {
     e.respondWith(
       fetch(req).then(res => {
         const copy = res.clone();
-        caches.open(CACHE).then(c => c.put('openings.json', copy));
+        caches.open(CACHE).then(c => c.put(dataFile, copy));
         return res;
-      }).catch(() => caches.match('openings.json'))
+      }).catch(() => caches.match(dataFile))
     );
     return;
   }
